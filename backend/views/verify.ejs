@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Verify Certificate</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <div class="container">
+    <% if (!found) { %>
+      <h2 style="color:red">INVALID</h2>
+      <p>No certificate found for ID: <strong><%= id %></strong></p>
+    <% } else { %>
+      <h2 style="color:green">VALID CERTIFICATE</h2>
+      <p><strong>Name:</strong> <%= user.name %></p>
+      <p><strong>Course:</strong> <%= user.course %></p>
+      <p><strong>Certificate ID:</strong> <%= user.uniqueId %></p>
+      <p><strong>Issued At:</strong> <%= new Date(user.createdAt).toLocaleString() %></p>
+      <p><img src="<%= user.qrPath %>" style="width:180px;height:180px;" /></p>
+    <% } %>
+  </div>
+</body>
+</html>

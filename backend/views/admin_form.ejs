@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Add User</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Admin - Add Candidate</h1>
+
+    <form id="addForm">
+      <label>Name</label>
+      <input type="text" id="name" name="name" required />
+      <label>Course</label>
+      <input type="text" id="course" name="course" required />
+      <button type="submit">Create</button>
+    </form>
+
+    <div id="result"></div>
+
+    <h2>Recent users</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Course</th><th>Unique ID</th><th>QR</th><th>Verify</th></tr></thead>
+      <tbody>
+        <% users.forEach(function(u){ %>
+          <tr>
+            <td><%= u.name %></td>
+            <td><%= u.course %></td>
+            <td><%= u.uniqueId %></td>
+            <td><img src="<%= u.qrPath %>" style="width:80px;height:80px;" /></td>
+            <td><a href="/verify?id=<%= u.uniqueId %>" target="_blank">Open</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+<script>
+document.getElementById('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const course = document.getElementById('course').value.trim();
+  if(!name || !course) return alert('name & course required');
+
+  const res = await fetch('/api/users', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ name, course })
+  });
+  const data = await res.json();
+  const result = document.getElementById('result');
+  if(res.ok) {
+    result.innerHTML = '<pre>' + JSON.stringify(data.user, null, 2) + '</pre>';
+    // reload after short delay to see new user in list
+    setTimeout(()=> location.reload(), 800);
+  } else {
+    result.textContent = JSON.stringify(data);
+  }
+});
+</script>
+</body>
+</html>
